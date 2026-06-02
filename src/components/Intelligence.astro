@@ -1,0 +1,148 @@
+---
+const intelItems = [
+  'Retail analytics dashboard',
+  'SKU-level performance visibility',
+  'Retail velocity tracking',
+  'Distributor performance scoring',
+  'Inventory health monitoring',
+  'Replenishment intelligence',
+  'City &times; category demand insights',
+  'Measurable AI retail intelligence',
+]
+---
+
+<section id="intelligence" class="intelligence">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">04 / AI INTELLIGENCE</div>
+      <div>
+        <h2 class="sec-title">
+          The data layer is the <em>product.</em>
+        </h2>
+        <p class="sec-lede">
+          Phase 2 builds the intelligence layer that turns offline execution into
+          a compounding data asset. Every shelf becomes a sensor.
+        </p>
+      </div>
+    </div>
+
+    <div class="intelligence-layout">
+      <div class="intelligence-content">
+        <p class="kicker kicker-signal intelligence-content-kicker">
+          Phase 2 &middot; What gets built
+        </p>
+        <h3>
+          From blind channel to <em>retail intelligence.</em>
+        </h3>
+        <p>
+          Rivo&apos;s AI intelligence platform is built on the data exhaust of
+          Phase 1 operations. Every distributor order, every retail placement,
+          every replenishment cycle becomes telemetry, fed into models that
+          improve forecasting, outlet scoring, and demand orchestration.
+        </p>
+
+        <ul class="intel-list" role="list" aria-label="Intelligence features">
+          {intelItems.map((item) => (
+            <li>
+              <span class="intel-check" aria-hidden="true">
+                <svg viewBox="0 0 10 10">
+                  <polyline points="2,5 4,7.5 8,2.5" />
+                </svg>
+              </span>
+              <span set:html={item} />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="intel-visual">
+        <div class="intel-visual-quote">
+          <p class="kicker kicker-soft" style="margin-bottom: 20px">
+            Strategic outcome
+          </p>
+          <blockquote class="intel-visual-blockquote">
+            &ldquo;Every retailer becomes a data point.<br />
+            Every transaction becomes a signal.<br />
+            Every reorder becomes a <em>prediction.</em>&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="intel-stat-strip">
+          <div class="intel-strip-stat">
+            <div class="intel-strip-val">94.2%</div>
+            <div class="intel-strip-label">Forecast accuracy</div>
+          </div>
+          <div class="intel-strip-stat">
+            <div class="intel-strip-val">28d</div>
+            <div class="intel-strip-label">Working capital cycle</div>
+          </div>
+          <div class="intel-strip-stat">
+            <div class="intel-strip-val">12k+</div>
+            <div class="intel-strip-label">Outlets mapped</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intel-outcome">
+      <div class="intel-outcome-label">Strategic outcome</div>
+      <blockquote class="intel-outcome-quote">
+        &ldquo;Offline stops being
+        <em>blind channel movement.</em> It becomes measurable
+        AI retail intelligence.&rdquo;
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intel-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .intel-visual-quote {
+    padding: 40px;
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .intel-visual-blockquote {
+    font-family: var(--f-serif);
+    font-size: clamp(20px, 2.5vw, 30px);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: rgba(239,233,220,0.85);
+  }
+  .intel-visual-blockquote em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--signal-soft);
+  }
+  .intel-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .intel-strip-stat {
+    background: var(--paper);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .intel-strip-val {
+    font-family: var(--f-serif);
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .intel-strip-label {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone-500);
+  }
+</style>

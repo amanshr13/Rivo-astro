@@ -1,0 +1,130 @@
+---
+const risks = [
+  { name: 'Returns & Breakages',     body: 'Tracked per SKU, per route, per distributor. Not absorbed silently.' },
+  { name: 'Inventory Blockage',      body: 'Early signal triggers prevent capital from locking into slow-moving stock.' },
+  { name: 'Working Capital Cycles',  body: 'Managed to a 28-day target. Distributor terms negotiated on your behalf.' },
+  { name: 'Forecast Mismatch',       body: 'AI demand signals reduce the gap between what is ordered and what sells.' },
+  { name: 'Distributor Delays',      body: 'Scorecard-based monitoring with escalation protocols baked in.' },
+  { name: 'Retail Leakage',          body: 'Outlet-level sell-through tracking catches diversion and under-stocking.' },
+  { name: 'Dead Stock',              body: 'Velocity thresholds trigger pull-back or trade promotions before it compounds.' },
+  { name: 'Trade Scheme Inflation',  body: 'Scheme ROI tracked quantitatively. No scheme runs without a measurable return.' },
+  { name: 'Replenishment Mismatch',  body: 'AI-led replenishment signals replace the distributor phone call and guesswork.' },
+]
+---
+
+<section id="risks" class="risks">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">05 / RISK MANAGEMENT</div>
+      <div>
+        <h2 class="sec-title">
+          Offline reality:<br />
+          these risks must be <em>managed.</em>
+        </h2>
+        <p class="sec-lede">
+          Every emerging brand that has tried offline has hit these walls. Rivo
+          names them, measures them, and manages them at every step.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-rule-bg risks-grid">
+      {risks.map((r, i) => (
+        <div class="risk-cell">
+          <div class="risk-cell-num">
+            {String(i + 1).padStart(2, '0')} / Risk
+          </div>
+          <div class="risk-cell-name">{r.name}</div>
+          <p style="font-size: 13px; line-height: 1.6; color: var(--ink-2); margin-top: 8px">
+            {r.body}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <div class="risks-callout">
+      <div class="risks-callout-top">
+        <div class="risks-callout-label">Rivo&apos;s role</div>
+        <blockquote class="risks-callout-quote">&ldquo;Not just growth. <em>Disciplined</em> offline execution.&rdquo;</blockquote>
+      </div>
+      <div class="risks-callout-body">
+        <ul class="risks-points">
+          <li>
+            <span class="risks-point-check" aria-hidden="true">
+              <svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,2.5" /></svg>
+            </span>
+            Year 1 is fully operator-led. Rivo absorbs distributor onboarding, market mapping, and retail execution end to end.
+          </li>
+          <li>
+            <span class="risks-point-check" aria-hidden="true">
+              <svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,2.5" /></svg>
+            </span>
+            Sales team management and the full operating weight of going offline is carried by Rivo, not the founder.
+          </li>
+          <li>
+            <span class="risks-point-check" aria-hidden="true">
+              <svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,2.5" /></svg>
+            </span>
+            Over time, automation and intelligence layers reduce operational intensity as demand predictability improves.
+          </li>
+          <li>
+            <span class="risks-point-check" aria-hidden="true">
+              <svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,2.5" /></svg>
+            </span>
+            The model naturally transitions toward real-time, self-serve retail intelligence. Execution overhead shrinks, compounding value grows.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .risks-callout-top {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .risks-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .risks-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(239,233,220,0.65);
+  }
+
+  .risks-point-check {
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    border: 1.5px solid var(--bone);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+  }
+
+  .risks-point-check svg {
+    width: 9px;
+    height: 9px;
+    stroke: var(--bone);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+</style>

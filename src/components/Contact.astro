@@ -1,0 +1,211 @@
+---
+---
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <!-- Left: all info -->
+      <div class="contact-info">
+        <div class="sec-num sec-num-light">07 / WORK WITH RIVO</div>
+        <h2 class="sec-title sec-title-light">
+          Let&apos;s build your <em>offline layer.</em>
+        </h2>
+        <p class="contact-info-lede">
+          We work with emerging consumer brands that are ready to go offline,
+          or ready to make offline <em>actually work.</em>
+        </p>
+        <p class="contact-info-body">
+          If you have product-market fit online and are hitting the offline wall:
+          fragmented distributors, no sell-through data, dead stock. That is
+          exactly what Rivo is built for.
+        </p>
+
+        <div class="contact-details">
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <a class="contact-detail-value" href="mailto:hello@rivo.co">hello@rivo.co</a>
+          </div>
+          <div>
+            <div class="contact-detail-label">Studio</div>
+            <div class="contact-detail-value">
+              Rivo Venture Studio<br />
+              Bengaluru &middot; India
+            </div>
+          </div>
+          <div>
+            <div class="contact-detail-label">Response time</div>
+            <div class="contact-detail-value">Within 24 hours</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div id="contact-form-wrap">
+        <form
+          id="contact-form"
+          class="contact-form"
+          novalidate
+          aria-label="Contact form"
+        >
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cf-name">Full Name *</label>
+              <input
+                id="cf-name"
+                type="text"
+                placeholder="Aisha Nair"
+                required
+                autocomplete="name"
+              />
+            </div>
+            <div class="form-field">
+              <label for="cf-company">Company *</label>
+              <input
+                id="cf-company"
+                type="text"
+                placeholder="Your brand"
+                required
+                autocomplete="organization"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cf-email">Email Address *</label>
+              <input
+                id="cf-email"
+                type="email"
+                placeholder="you@yourbrand.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+            <div class="form-field">
+              <label for="cf-phone">Phone (optional)</label>
+              <input
+                id="cf-phone"
+                type="tel"
+                placeholder="+91 98000 00000"
+                autocomplete="tel"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="cf-category">Category *</label>
+            <input
+              id="cf-category"
+              type="text"
+              placeholder="e.g. Beauty & Skincare, Food & Beverage, Nutraceuticals..."
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="cf-message">Tell us about your brand *</label>
+            <textarea
+              id="cf-message"
+              placeholder="Current channels, what's blocking offline growth..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <span class="form-note">* Required &middot; We do not share your data</span>
+            <button type="submit" id="cf-submit" class="btn btn-primary">
+              Send message &rarr;
+            </button>
+          </div>
+        </form>
+
+        <div id="contact-success" class="contact-form form-success" style="display: none">
+          <div class="form-success-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="4,12 9,17 20,6" />
+            </svg>
+          </div>
+          <h3>Message received.</h3>
+          <p>
+            We&apos;ll be in touch within 24 hours to set up an initial
+            conversation about your offline layer.
+          </p>
+          <button id="cf-reset" class="btn btn-ghost-light" style="margin-top: 8px">
+            Send another
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement
+  const success = document.getElementById('contact-success') as HTMLElement
+  const submitBtn = document.getElementById('cf-submit') as HTMLButtonElement
+  const resetBtn = document.getElementById('cf-reset') as HTMLButtonElement
+  let errorDiv: HTMLElement | null = null
+
+  function showError(msg: string) {
+    if (!errorDiv) {
+      errorDiv = document.createElement('div')
+      errorDiv.className = 'form-error'
+      errorDiv.setAttribute('role', 'alert')
+      const actions = form.querySelector('.form-actions')!
+      actions.before(errorDiv)
+    }
+    errorDiv.textContent = msg
+  }
+
+  function clearError() {
+    if (errorDiv) {
+      errorDiv.textContent = ''
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    clearError()
+
+    const name = (document.getElementById('cf-name') as HTMLInputElement).value.trim()
+    const company = (document.getElementById('cf-company') as HTMLInputElement).value.trim()
+    const email = (document.getElementById('cf-email') as HTMLInputElement).value.trim()
+    const phone = (document.getElementById('cf-phone') as HTMLInputElement).value.trim()
+    const category = (document.getElementById('cf-category') as HTMLInputElement).value.trim()
+    const message = (document.getElementById('cf-message') as HTMLTextAreaElement).value.trim()
+
+    submitBtn.textContent = 'Sending...'
+    submitBtn.disabled = true
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, company, email, phone, category, message }),
+      })
+      const data = await res.json()
+
+      if (data.success) {
+        form.style.display = 'none'
+        success.style.display = 'flex'
+      } else {
+        showError(data.message || 'Something went wrong. Please try again.')
+        submitBtn.textContent = 'Send message →'
+        submitBtn.disabled = false
+      }
+    } catch {
+      showError('Could not send your message. Please try again.')
+      submitBtn.textContent = 'Send message →'
+      submitBtn.disabled = false
+    }
+  })
+
+  resetBtn.addEventListener('click', () => {
+    form.reset()
+    form.style.display = ''
+    success.style.display = 'none'
+    submitBtn.textContent = 'Send message →'
+    submitBtn.disabled = false
+    clearError()
+  })
+</script>

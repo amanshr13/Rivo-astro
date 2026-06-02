@@ -1,0 +1,76 @@
+---
+const team = [
+  {
+    initials: 'AD',
+    name: 'Amar Daing',
+    role: 'Product & CX · Founding Operator',
+    bio: 'Former product and consumer experience lead with stints building at scale across Google, Tata, Oyo, and Grofers. Deep experience taking products from zero to distribution velocity in high-complexity consumer markets.',
+    pedigree: ['Google', 'Tata', 'Oyo', 'Grofers'],
+  },
+  {
+    initials: 'PP',
+    name: 'Priyabrata Padhi',
+    role: 'Consumer Marketing & Distribution',
+    bio: 'Consumer marketing and distribution executive with 15+ years at FMCG leaders. Built and scaled offline channels for HEINEKEN, ITC, and Britannia, bringing the institutional knowledge behind the offline operating model.',
+    pedigree: ['HEINEKEN', 'ITC', 'Britannia'],
+  },
+  {
+    initials: 'AK',
+    name: 'Alok Kumar',
+    role: 'AI & Technology',
+    bio: 'Technology leader who has built data and AI platforms at Oracle, Fidelity, and Standard Chartered. Responsible for the intelligence layer: the models, infrastructure, and data pipelines that turn retail execution into a compounding moat.',
+    pedigree: ['Oracle', 'Fidelity', 'Stanchart'],
+  },
+]
+---
+
+<section id="team" class="team">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">06 / THE OPERATORS</div>
+      <div class="team-head-right">
+        <h2 class="sec-title">
+          Operators backing <em>entrepreneurs.</em>
+        </h2>
+        <p class="sec-lede">
+          Experienced operators and entrepreneurs driving founder success
+          through hands-on execution.
+        </p>
+        <a href="#contact" class="btn btn-primary team-head-cta">Work with Rivo &rarr;</a>
+      </div>
+    </div>
+
+    <div class="grid-rule-bg team-grid">
+      {team.map((m) => (
+        <div class="team-card">
+          <div class="team-avatar" aria-hidden="true">{m.initials}</div>
+          <div class="team-info">
+            <div class="team-name">{m.name}</div>
+            <div class="team-role">{m.role}</div>
+          </div>
+          <p class="team-bio">{m.bio}</p>
+          <div
+            class="team-pedigree"
+            aria-label={`Previous companies: ${m.pedigree.join(', ')}`}
+          >
+            {m.pedigree.map((tag) => (
+              <span class="team-tag">ex-{tag}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .team-head-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .team-head-cta {
+    margin-top: 28px;
+  }
+</style>

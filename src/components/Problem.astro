@@ -1,0 +1,366 @@
+---
+const problems = [
+  {
+    title: 'Fragmented distributor ecosystems',
+    body: 'No single view of the channel. Multiple distributors with misaligned incentives and zero data sharing.',
+  },
+  {
+    title: 'Poor retail sell-through visibility',
+    body: 'Brands ship inventory but have no idea what actually leaves the shelf. Dead stock accumulates invisibly.',
+  },
+  {
+    title: 'Inventory leakage & dead stock',
+    body: 'Working capital locked in the wrong SKUs at the wrong outlets. Returns, breakages, and shrinkage go unmeasured.',
+  },
+  {
+    title: 'Weak replenishment planning',
+    body: 'Replenishment runs on gut feel and distributor calls, not on real sell-out data or demand signals.',
+  },
+  {
+    title: 'No retail intelligence layer',
+    body: 'Which outlets are performing? Which geographies need attention? Founders are flying blind.',
+  },
+  {
+    title: 'High working capital stress',
+    body: 'Capital cycles stretch to 45&ndash;60 days when they should be 28. Cash bleeds while stock sits on shelves.',
+  },
+  {
+    title: 'No consumer-level offline data',
+    body: 'Every D2C brand has online data. Offline? Zero. Who bought, where, when, and at what price. Unknown.',
+  },
+  {
+    title: 'Demand and supply misalignment',
+    body: "Supply chain runs on historical orders. Demand signals don't flow back. Forecast mismatch is structural.",
+  },
+]
+
+/* Clone first 3 cards appended to end for seamless infinite loop */
+const clones = problems.slice(0, 3)
+---
+
+<section id="problem" class="problem">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">01 / THE CHALLENGE</div>
+      <div>
+        <h2 class="sec-title">
+          Why offline <em>breaks</em> emerging brands.
+        </h2>
+        <p class="sec-lede">
+          Offline growth is not just &ldquo;distribution&rdquo;. It is a complex operating
+          system that most emerging brands are not built to run.
+        </p>
+      </div>
+    </div>
+
+    <!-- Card carousel -->
+    <div class="prob-carousel">
+      <div class="prob-viewport" id="prob-viewport">
+        <div class="prob-track" id="prob-track">
+          <!-- Real cards -->
+          {problems.map((p, i) => (
+            <div class="prob-card" data-n={String(i + 1).padStart(2, '0')}>
+              <div class="prob-card-num">{String(i + 1).padStart(2, '0')} / Challenge</div>
+              <h3 class="prob-card-title">{p.title}</h3>
+              <p class="prob-card-body" set:html={p.body} />
+            </div>
+          ))}
+          <!-- Clones of first 3 for seamless wrap -->
+          {clones.map((p, i) => (
+            <div class="prob-card prob-clone" aria-hidden="true" data-n={String(i + 1).padStart(2, '0')}>
+              <div class="prob-card-num">{String(i + 1).padStart(2, '0')} / Challenge</div>
+              <h3 class="prob-card-title">{p.title}</h3>
+              <p class="prob-card-body" set:html={p.body} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="prob-controls">
+        <div class="prob-dots" id="prob-dots" aria-label="Carousel progress" role="tablist">
+          {problems.map((_, i) => (
+            <button
+              class={`prob-dot${i === 0 ? ' active' : ''}`}
+              data-goto={i}
+              aria-label={`Go to challenge ${i + 1}`}
+              role="tab"
+              aria-selected={i === 0}
+            />
+          ))}
+        </div>
+        <div class="prob-arrows">
+          <button class="prob-arrow" id="prob-prev" aria-label="Previous">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="prob-arrow" id="prob-next" aria-label="Next">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result callout -->
+    <div class="problem-result">
+      <span class="problem-result-label">Result</span>
+      <p class="problem-result-text">
+        <strong>Operationally chaotic</strong> &middot; Capital inefficient &middot;
+        Difficult to scale predictably &middot; Zero AI enablement.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prob-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* ---- Viewport clips overflow ---- */
+  .prob-viewport {
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+  }
+  .prob-viewport:active { cursor: grabbing; }
+
+  /* ---- Sliding track ---- */
+  .prob-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+  }
+  .prob-track.no-transition { transition: none; }
+
+  /* ---- Individual card ---- */
+  .prob-card {
+    flex-shrink: 0;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 36px 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 300px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .prob-card::after {
+    content: attr(data-n);
+    position: absolute;
+    right: -0.06em;
+    bottom: -0.22em;
+    font-family: var(--f-serif);
+    font-size: 140px;
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(26,22,20,0.055);
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.04em;
+  }
+  .prob-card:hover { background: var(--bone-2); border-color: var(--stone-200); }
+
+  .prob-card-num {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--stone-500);
+  }
+  .prob-card-title {
+    font-family: var(--f-serif);
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    color: var(--ink);
+    flex: 1;
+  }
+  .prob-card-body {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  /* ---- Controls row ---- */
+  .prob-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Dots */
+  .prob-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .prob-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--stone-200);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, width 0.2s;
+    flex-shrink: 0;
+  }
+  .prob-dot.active {
+    background: var(--signal);
+    width: 24px;
+    border-radius: 3px;
+  }
+
+  /* Arrow buttons */
+  .prob-arrows {
+    display: flex;
+    gap: 4px;
+  }
+  .prob-arrow {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .prob-arrow svg { width: 16px; height: 16px; }
+  .prob-arrow:hover { background: var(--bone-2); border-color: var(--stone-300); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .prob-card { height: 280px; padding: 28px 24px 32px; }
+    .prob-card::after { font-size: 100px; }
+  }
+</style>
+
+<script>
+  const viewport = document.getElementById('prob-viewport') as HTMLElement
+  const track    = document.getElementById('prob-track') as HTMLElement
+  const dotsWrap = document.getElementById('prob-dots') as HTMLElement
+  const prevBtn  = document.getElementById('prob-prev') as HTMLButtonElement
+  const nextBtn  = document.getElementById('prob-next') as HTMLButtonElement
+
+  const dots     = Array.from(dotsWrap.querySelectorAll<HTMLElement>('.prob-dot'))
+  const allCards = Array.from(track.querySelectorAll<HTMLElement>('.prob-card'))
+  const TOTAL    = 8          // real cards
+  const VISIBLE  = 3
+  const GAP      = 20         // matches CSS gap: 20px
+  let current    = 0
+  let autoTimer: ReturnType<typeof setInterval>
+
+  /* ---- Dimensions ---- */
+  function cardWidth() {
+    return (viewport.offsetWidth - GAP * (VISIBLE - 1)) / VISIBLE
+  }
+  function stepSize() { return cardWidth() + GAP }
+
+  function setCardWidths() {
+    const w = cardWidth()
+    allCards.forEach(c => { c.style.width = w + 'px' })
+  }
+
+  /* ---- Navigate ---- */
+  function goto(idx: number, animated = true) {
+    if (!animated) {
+      track.classList.add('no-transition')
+      track.offsetHeight  // force reflow
+    }
+    track.style.transform = `translateX(-${idx * stepSize()}px)`
+    if (!animated) {
+      track.offsetHeight
+      track.classList.remove('no-transition')
+    }
+    current = idx
+
+    /* Sync dots to real card index */
+    const dotIdx = idx % TOTAL
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === dotIdx)
+      d.setAttribute('aria-selected', String(i === dotIdx))
+    })
+  }
+
+  /* After animating into a clone, snap back to the real card */
+  track.addEventListener('transitionend', () => {
+    if (current >= TOTAL) goto(current - TOTAL, false)
+  })
+
+  /* ---- Auto-play (forward) ---- */
+  function startAuto() {
+    stopAuto()
+    autoTimer = setInterval(() => goto(current + 1), 3500)
+  }
+  function stopAuto() { clearInterval(autoTimer) }
+  function restartAuto() { stopAuto(); startAuto() }
+
+  /* ---- Manual controls ---- */
+  nextBtn.addEventListener('click', () => { goto(current + 1); restartAuto() })
+  prevBtn.addEventListener('click', () => {
+    /* Prev: jump to clone set at end when at 0 */
+    if (current === 0) {
+      goto(TOTAL, false)      // snap to clone at position TOTAL (= real card 0 clone)
+      requestAnimationFrame(() => goto(TOTAL - 1))
+    } else {
+      goto(current - 1)
+    }
+    restartAuto()
+  })
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => { goto(i); restartAuto() })
+  })
+
+  /* ---- Touch / drag ---- */
+  let dragStartX = 0
+  let isDragging = false
+
+  viewport.addEventListener('mousedown', (e) => { dragStartX = e.clientX; isDragging = true })
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return
+    const diff = dragStartX - e.clientX
+    if (Math.abs(diff) > 5) track.style.transform = `translateX(-${current * stepSize() + diff}px)`
+  })
+  window.addEventListener('mouseup', (e) => {
+    if (!isDragging) return
+    isDragging = false
+    const diff = dragStartX - e.clientX
+    if (diff > 60) { goto(current + 1); restartAuto() }
+    else if (diff < -60) { prevBtn.click() }
+    else goto(current)  // snap back
+  })
+
+  viewport.addEventListener('touchstart', (e) => { dragStartX = e.touches[0].clientX }, { passive: true })
+  viewport.addEventListener('touchend', (e) => {
+    const diff = dragStartX - e.changedTouches[0].clientX
+    if (diff > 50) { goto(current + 1); restartAuto() }
+    else if (diff < -50) { prevBtn.click() }
+  }, { passive: true })
+
+  /* ---- Pause on hover ---- */
+  viewport.addEventListener('mouseenter', stopAuto)
+  viewport.addEventListener('mouseleave', startAuto)
+
+  /* ---- Init ---- */
+  setCardWidths()
+  goto(0, false)
+  startAuto()
+
+  /* Recalculate on resize */
+  window.addEventListener('resize', () => { setCardWidths(); goto(current, false) })
+</script>

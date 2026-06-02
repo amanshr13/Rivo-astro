@@ -1,0 +1,91 @@
+---
+interface Props {
+  variant?: 'lockup' | 'mark' | 'stack'
+  color?: string
+  class?: string
+  style?: string
+}
+
+const { variant = 'lockup', color = 'currentColor', class: className, style } = Astro.props
+---
+
+{variant === 'mark' && (
+  <svg
+    viewBox="0 0 60 80"
+    fill={color}
+    class={className}
+    style={style}
+    aria-label="Rivo mark"
+  >
+    <g transform="translate(0,8)">
+      <rect x="0" y="0" width="14" height="64" />
+      <rect x="14" y="0" width="32" height="12" />
+      <rect x="46" y="0" width="14" height="36" />
+      <rect x="14" y="24" width="32" height="12" />
+      <polygon points="32,36 48,36 60,64 44,64" />
+    </g>
+  </svg>
+)}
+
+{variant === 'stack' && (
+  <svg
+    viewBox="0 0 200 120"
+    fill={color}
+    class={className}
+    style={style}
+    aria-label="Rivo"
+  >
+    <g transform="translate(70,0)">
+      <rect x="0" y="0" width="11" height="48" />
+      <rect x="11" y="0" width="24" height="9" />
+      <rect x="35" y="0" width="11" height="27" />
+      <rect x="11" y="18" width="24" height="9" />
+      <polygon points="24,27 36,27 46,48 34,48" />
+    </g>
+    <text
+      x="100"
+      y="80"
+      style={`font-family: var(--f-serif); font-weight: 700;`}
+      font-size="32"
+      letter-spacing="-1"
+      text-anchor="middle"
+      fill={color}
+    >RIVO</text>
+    <text
+      x="100"
+      y="100"
+      style={`font-family: var(--f-mono); font-weight: 500;`}
+      font-size="9"
+      letter-spacing="2.4"
+      text-anchor="middle"
+      fill={color}
+      opacity="0.5"
+    >OFFLINE OPERATING LAYER</text>
+  </svg>
+)}
+
+{(variant === 'lockup' || !variant) && (
+  <svg
+    viewBox="0 0 400 80"
+    fill={color}
+    class={className}
+    style={style}
+    aria-label="Rivo"
+  >
+    <g transform="translate(0,8)">
+      <rect x="0" y="0" width="14" height="64" />
+      <rect x="14" y="0" width="32" height="12" />
+      <rect x="46" y="0" width="14" height="36" />
+      <rect x="14" y="24" width="32" height="12" />
+      <polygon points="32,36 48,36 60,64 44,64" />
+    </g>
+    <text
+      x="96"
+      y="68"
+      style={`font-family: var(--f-serif); font-weight: 700;`}
+      font-size="58"
+      letter-spacing="-1"
+      fill={color}
+    >RIVO</text>
+  </svg>
+)}

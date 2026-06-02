@@ -1,0 +1,101 @@
+---
+const phases = [
+  {
+    badge: '01 / Phase',
+    timeline: 'Months 1–3',
+    name: 'Operator-led\nOffline POD',
+    subtitle: 'Execution foundation',
+    list: [
+      'Distributor identification & onboarding',
+      'Market launch planning',
+      'Retail deployment execution',
+      'Trade activation',
+      'Demand forecasting',
+      'Supply chain coordination',
+    ],
+    outcome:
+      'Goal: establish offline velocity and channel stability. You focus on product. We run the field.',
+    active: false,
+  },
+  {
+    badge: '02 / Phase',
+    timeline: 'Months 2–6',
+    name: 'AI Retail\nIntelligence Platform',
+    subtitle: 'Intelligence layer',
+    list: [
+      'Retail analytics dashboard',
+      'SKU-level performance visibility',
+      'Retail velocity tracking',
+      'Distributor performance scoring',
+      'Inventory health monitoring',
+      'Replenishment intelligence',
+    ],
+    outcome:
+      'Offline stops being blind channel movement. It becomes measurable, AI-powered retail intelligence.',
+    active: true,
+  },
+  {
+    badge: '03 / Phase',
+    timeline: 'Future',
+    name: 'Demand\nOrchestration',
+    subtitle: 'Consumer activation',
+    list: [
+      'Consumer activation engine',
+      'QR-led promotions',
+      'Offline first-party data capture',
+      'AI-driven demand prediction',
+      'Consumer reward workflows',
+      'Cross-brand consumer graph',
+    ],
+    outcome:
+      'Move from "trade push" to AI-led consumer demand orchestration. The brand owns its offline consumer.',
+    active: false,
+  },
+]
+---
+
+<section id="phases" class="phases">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">03 / THE JOURNEY</div>
+      <div>
+        <h2 class="sec-title">
+          From execution to intelligence<br />
+          to <em>demand orchestration.</em>
+        </h2>
+        <p class="sec-lede">
+          Three phases. Year 1 is operator-heavy by design. Year 2 onward, the
+          platform compounds, operational intensity decreases as automation,
+          prediction, and consumer data take over.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-rule-bg phases-grid">
+      {phases.map((p) => (
+        <div class={`phase-card${p.active ? ' active' : ''}`}>
+          <div class="phase-card-top">
+            <div class="phase-badge">
+              <span class="phase-badge-dot"></span>
+              {p.badge}
+            </div>
+            <div class="phase-timeline">{p.timeline}</div>
+            <h3 class="phase-name" style="white-space: pre-line">{p.name}</h3>
+            <div class="phase-subtitle">{p.subtitle}</div>
+          </div>
+
+          <ul class="phase-list" role="list">
+            {p.list.map((item) => (
+              <li>
+                <span class="phase-list-dot" aria-hidden="true"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div class="phase-outcome">{p.outcome}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

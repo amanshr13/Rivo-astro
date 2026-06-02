@@ -1,0 +1,99 @@
+---
+const links = [
+  { href: '#problem',      label: 'The Problem' },
+  { href: '#intelligence', label: 'Intelligence' },
+  { href: '#team',         label: 'Team' },
+  { href: '#contact',      label: 'Contact' },
+]
+---
+
+<nav class="nav" id="main-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a href="#" class="nav-logo" aria-label="Rivo home">
+      <svg
+        viewBox="0 0 60 80"
+        fill="currentColor"
+        class="nav-logo-mark"
+        aria-hidden="true"
+      >
+        <g transform="translate(0,8)">
+          <rect x="0" y="0" width="14" height="64" />
+          <rect x="14" y="0" width="32" height="12" />
+          <rect x="46" y="0" width="14" height="36" />
+          <rect x="14" y="24" width="32" height="12" />
+          <polygon points="32,36 48,36 60,64 44,64" />
+        </g>
+      </svg>
+      <span class="nav-logo-wordmark">RIVO</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav-links" role="list">
+      {links.map((l) => (
+        <li><a href={l.href}>{l.label}</a></li>
+      ))}
+    </ul>
+
+    <!-- Desktop CTA -->
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Work with Rivo</a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button
+      class="nav-hamburger"
+      id="nav-hamburger"
+      aria-label="Open menu"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+<div
+  class="nav-mobile-overlay"
+  id="nav-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation menu"
+>
+  {links.map((l) => (
+    <a href={l.href} class="nav-overlay-link">{l.label}</a>
+  ))}
+  <div class="mobile-cta">
+    <a href="#contact" class="btn btn-primary nav-overlay-link">Work with Rivo</a>
+  </div>
+</div>
+
+<script>
+  const nav = document.getElementById('main-nav')!
+  const hamburger = document.getElementById('nav-hamburger')!
+  const overlay = document.getElementById('nav-overlay')!
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40)
+  }, { passive: true })
+
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open')
+    overlay.classList.toggle('open', open)
+    hamburger.setAttribute('aria-expanded', String(open))
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+    document.body.style.overflow = open ? 'hidden' : ''
+  })
+
+  overlay.querySelectorAll('.nav-overlay-link').forEach((a) => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open')
+      overlay.classList.remove('open')
+      hamburger.setAttribute('aria-expanded', 'false')
+      hamburger.setAttribute('aria-label', 'Open menu')
+      document.body.style.overflow = ''
+    })
+  })
+</script>

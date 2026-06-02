@@ -1,0 +1,124 @@
+---
+const categories = [
+  'Beauty & Skincare',
+  'D2C Brands',
+  'Food & Beverage',
+  'Personal Care',
+  'Health & Wellness',
+  'Nutraceuticals',
+  'Baby & Mother Care',
+  'FMCG',
+]
+---
+
+<section class="hero" aria-label="Hero">
+  <div class="hero-body">
+    <p class="hero-eyebrow">
+      Rivo &middot; Offline Operating Layer
+    </p>
+
+    <h1 class="hero-title">
+      The operating layer between<br />
+      brand intent and <em>retail reality.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Rivo takes offline execution off the founder&apos;s plate: channel build,
+      retail deployment, demand orchestration. The resulting data becomes
+      an AI intelligence layer that compounds over time.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Work with Rivo</a>
+      <a href="#solution" class="btn btn-ghost-light">See how it works &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Category ticker -->
+  <div class="hero-categories" aria-label="Categories we serve">
+    <div class="hero-cat-label">We work with</div>
+    <div class="hero-cat-track-wrap">
+      <div class="hero-cat-track">
+        {[...categories, ...categories].map((c) => (
+          <div class="hero-cat-item">
+            <span class="hero-cat-dot" aria-hidden="true"></span>
+            {c}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-categories {
+    border-top: 1px solid rgba(239,233,220,0.08);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    height: 64px;
+  }
+  .hero-cat-label {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(239,233,220,0.3);
+    white-space: nowrap;
+    padding: 0 32px 0 64px;
+    border-right: 1px solid rgba(239,233,220,0.08);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .hero-cat-track-wrap {
+    flex: 1;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  .hero-cat-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: catScroll 24s linear infinite;
+  }
+  .hero-cat-track:hover { animation-play-state: paused; }
+  .hero-cat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 32px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(239,233,220,0.5);
+    white-space: nowrap;
+    border-right: 1px solid rgba(239,233,220,0.06);
+    height: 64px;
+    transition: color 0.15s;
+    cursor: default;
+  }
+  .hero-cat-item:hover { color: var(--bone); }
+  .hero-cat-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--signal);
+    flex-shrink: 0;
+  }
+  @keyframes catScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @media (max-width: 768px) {
+    .hero-cat-label { padding: 0 20px 0 24px; }
+    .hero-cat-item  { padding: 0 20px; font-size: 10px; }
+  }
+  @media (max-width: 480px) {
+    .hero-cat-label { display: none; }
+  }
+</style>
