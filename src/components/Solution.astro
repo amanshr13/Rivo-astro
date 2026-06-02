@@ -245,6 +245,12 @@ const clones = capabilities.slice(0, 3)
     border-color: rgba(239,233,220,0.3);
     color: var(--bone);
   }
+
+  @media (max-width: 640px) {
+    .sol-card { height: auto; min-height: 220px; padding: 24px 20px 28px; }
+    .sol-card::after { font-size: 72px; }
+    .sol-card-title { font-size: 18px; }
+  }
 </style>
 
 <script>
@@ -261,8 +267,11 @@ const clones = capabilities.slice(0, 3)
   let current    = 0
   let autoTimer: ReturnType<typeof setInterval>
 
+  function visible() { return window.innerWidth <= 640 ? 1 : 3 }
+
   function cardWidth() {
-    return (viewport.offsetWidth - GAP * 2) / 3
+    const v = visible()
+    return (viewport.offsetWidth - GAP * (v - 1)) / v
   }
   function stepSize() { return cardWidth() + GAP }
 
