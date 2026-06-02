@@ -61,9 +61,7 @@ const intelItems = [
             Strategic outcome
           </p>
           <blockquote class="intel-visual-blockquote">
-            &ldquo;Every retailer becomes a data point.<br />
-            Every transaction becomes a signal.<br />
-            Every reorder becomes a <em>prediction.</em>&rdquo;
+            &ldquo;Every retailer becomes a data point. Every transaction becomes a signal. Every reorder becomes a <em>prediction.</em>&rdquo;
           </blockquote>
         </div>
 
@@ -134,7 +132,7 @@ const intelItems = [
   }
   .intel-strip-val {
     font-family: var(--f-serif);
-    font-size: 40px;
+    font-size: clamp(28px, 4vw, 40px);
     line-height: 1;
     letter-spacing: -0.025em;
   }
@@ -144,5 +142,14 @@ const intelItems = [
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--stone-500);
+  }
+
+  @media (max-width: 640px) {
+    .intel-visual-quote { padding: 24px 20px; }
+    .intel-stat-strip { grid-template-columns: 1fr; gap: 0; }
+    .intel-strip-stat { padding: 20px 20px; border-bottom: 1px solid var(--rule); }
+    .intel-strip-stat:last-child { border-bottom: none; }
+    .intel-strip-val { font-size: 32px; }
+    .intel-visual { gap: 24px; }
   }
 </style>

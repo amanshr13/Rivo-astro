@@ -636,7 +636,7 @@ input, textarea, select { font: inherit; }
 .intelligence-content-kicker { margin-bottom: 20px; }
 .intelligence-content h3 {
   font-family: var(--f-serif);
-  font-size: 40px;
+  font-size: clamp(24px, 3.5vw, 40px);
   line-height: 1.08;
   letter-spacing: -0.015em;
   margin-bottom: 20px;
@@ -647,7 +647,6 @@ input, textarea, select { font: inherit; }
   line-height: 1.7;
   color: var(--ink-2);
   margin-bottom: 36px;
-  max-width: 480px;
 }
 .intel-list {
   list-style: none;
